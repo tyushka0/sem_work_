@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Редактирование тренировки' if workout else 'Новая тренировка' }} — Фитнес-клуб{% endblock %}
+{% block content %}
+  <section class="card auth-card">
+    <h1>{{ 'Редактирование тренировки' if workout else 'Новая тренировка' }}</h1>
+    <form
+      method="post"
+      action="{{ '/workouts/' ~ workout.id ~ '/edit' if workout else '/workouts' }}"
+      class="form"
+    >
+      <label>
+        Название тренировки
+        <input type="text" name="title" value="{{ workout.title if workout else '' }}" required />
+      </label>
+      <label>
+        Тренер
+        <input type="text" name="coach_name" value="{{ workout.coach_name if workout else '' }}" required />
+      </label>
+      <label>
+        Время проведения
+        <input type="text" name="schedule_time" value="{{ workout.schedule_time if workout else '' }}" placeholder="Например: Чт, 18:00" required />
+      </label>
+      <label>
+        Всего мест
+        <input type="number" name="spots_total" min="1" max="200" value="{{ workout.spots_total if workout else 12 }}" required />
+      </label>
+      <div class="actions">
+        <button type="submit" class="btn btn-primary">{{ 'Сохранить изменения' if workout else 'Создать' }}</button>
+        <a class="btn btn-secondary" href="{{ '/workouts/' ~ workout.id if workout else '/workouts' }}">Отмена</a>
+      </div>
+    </form>
+  </section>
+{% endblock %}

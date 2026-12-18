@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Главная — Фитнес-клуб{% endblock %}
+{% block content %}
+  <section class="card hero">
+    <h1>Учёт тренировок и бронирование мест</h1>
+    <p>Смотрите актуальное расписание групповых и силовых занятий, записывайтесь на тренировки и управляйте расписанием.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="/workouts">Перейти к тренировкам</a>
+      {% if not user %}
+        <a class="btn btn-secondary" href="/login">Войти</a>
+      {% endif %}
+    </div>
+  </section>
+{% endblock %}

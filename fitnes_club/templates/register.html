@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Регистрация — Фитнес-клуб{% endblock %}
+{% block content %}
+  <section class="card auth-card">
+    <h1>Регистрация</h1>
+    {% if error == "exists" %}
+      <div class="alert error">Пользователь с таким логином или email уже существует.</div>
+    {% elif error == "validation" %}
+      <div class="alert error">Проверьте длину полей: логин от 3 символов, email от 5, пароль от 6.</div>
+    {% endif %}
+    <form method="post" action="/register" class="form">
+      <label>
+        Логин
+        <input type="text" name="username" required minlength="3" />
+      </label>
+      <label>
+        Email
+        <input type="email" name="email" required />
+      </label>
+      <label>
+        Пароль
+        <input type="password" name="password" required minlength="6" />
+      </label>
+      <button type="submit" class="btn btn-primary">Зарегистрироваться</button>
+    </form>
+  </section>
+{% endblock %}

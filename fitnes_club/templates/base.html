@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}Фитнес-клуб{% endblock %}</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="/">Фитнес-клуб</a>
+      <nav class="nav">
+        <a href="/workouts">Тренировки</a>
+        {% if is_admin %}
+          <a href="/workouts/new">Добавить тренировку</a>
+          <a href="/workouts/import">Импорт CSV</a>
+        {% endif %}
+        {% if user %}
+          <span class="user-badge">{{ user.username }} ({{ user.role.name if user.role else 'member' }})</span>
+          <form method="post" action="/logout" class="inline-form">
+            <button type="submit" class="btn btn-secondary">Выйти</button>
+          </form>
+        {% else %}
+          <a href="/login">Вход</a>
+          <a href="/register">Регистрация</a>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    {% block content %}{% endblock %}
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

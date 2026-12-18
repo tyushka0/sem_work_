@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}{{ workout.title }} — Фитнес-клуб{% endblock %}
+{% block content %}
+  <section class="card">
+    <div class="page-header">
+      <div>
+        <h1>{{ workout.title }}</h1>
+        <p class="muted">Тренер: <strong>{{ workout.coach_name }}</strong> · Время: <strong>{{ workout.schedule_time }}</strong></p>
+      </div>
+      <span class="badge">Свободно мест: {{ workout.spots_left }} из {{ workout.spots_total }}</span>
+    </div>
+
+    <div class="actions">
+      {% if user %}
+        {% if user_booking %}
+          <form method="post" action="/workouts/{{ workout.id }}/cancel" class="inline-form">
+            <button type="submit" class="btn btn-danger">Отменить запись</button>
+          </form>
+        {% elif workout.spots_left > 0 %}
+          <form method="post" action="/workouts/{{ workout.id }}/book" class="inline-form">
+            <button type="submit" class="btn btn-primary">Записаться</button>
+          </form>
+        {% else %}
+          <span class="muted">Свободных мест нет</span>
+        {% endif %}
+      {% else %}
+        <a class="btn btn-primary" href="/login">Войдите, чтобы записаться</a>
+      {% endif %}
+
+      {% if is_admin %}
+        <a class="btn btn-secondary" href="/workouts/{{ workout.id }}/edit">Редактировать</a>
+        <form method="post" action="/workouts/{{ workout.id }}/delete" class="inline-form" onsubmit="return confirm('Удалить тренировку?');">
+          <button type="submit" class="btn btn-danger">Удалить</button>
+        </form>
+      {% endif %}
+
+      <a class="btn btn-secondary" href="/workouts">← Назад к списку</a>
+    </div>
+  </section>
+
+  {% if is_admin %}
+    <section class="card">
+      <h2>Активные записи ({{ active_bookings|length }})</h2>
+      {% if active_bookings %}
+        <ul class="list">
+          {% for b in active_bookings %}
+            <li>{{ b.user.username if b.user else 'Пользователь #' ~ b.user_id }} ({{ b.user.email if b.user else '' }})</li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="muted">Пока никто не записан.</p>
+      {% endif %}
+    </section>
+  {% endif %}
+{% endblock %}

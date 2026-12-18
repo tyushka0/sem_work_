@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Импорт тренировок из CSV — Фитнес-клуб{% endblock %}
+{% block content %}
+  <section class="card auth-card">
+    <h1>Импорт тренировок из CSV</h1>
+    <p class="muted">
+      Ожидаемые колонки в первой строке: <code>title</code>, <code>coach_name</code>, <code>schedule_time</code>, <code>spots_total</code>.
+    </p>
+
+    {% if imported_count is not none %}
+      <div class="alert success">Добавлено тренировок: <strong>{{ imported_count }}</strong>.</div>
+    {% endif %}
+
+    {% if errors %}
+      <div class="alert error">
+        <ul class="list">
+          {% for err in errors %}
+            <li>{{ err }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+    {% endif %}
+
+    <form method="post" action="/workouts/import" enctype="multipart/form-data" class="form">
+      <label>
+        CSV-файл (UTF-8)
+        <input type="file" name="file" accept=".csv,text/csv" required />
+      </label>
+      <button type="submit" class="btn btn-primary">Загрузить и импортировать</button>
+    </form>
+  </section>
+{% endblock %}

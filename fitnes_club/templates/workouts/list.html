@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Тренировки — Фитнес-клуб{% endblock %}
+{% block content %}
+  <div class="page-header">
+    <h1>Расписание тренировок</h1>
+    {% if is_admin %}
+      <a class="btn btn-primary" href="/workouts/new">+ Новая тренировка</a>
+    {% endif %}
+  </div>
+
+  {% if workouts %}
+    <div class="table-wrap card">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Название</th>
+            <th>Тренер</th>
+            <th>Время</th>
+            <th>Свободно мест</th>
+            <th>Действия</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for w in workouts %}
+            <tr>
+              <td><a href="/workouts/{{ w.id }}"><strong>{{ w.title }}</strong></a></td>
+              <td>{{ w.coach_name }}</td>
+              <td>{{ w.schedule_time }}</td>
+              <td>{{ w.spots_left }} / {{ w.spots_total }}</td>
+              <td class="actions-cell">
+                <a class="btn btn-secondary btn-sm" href="/workouts/{{ w.id }}">Открыть</a>
+                {% if is_admin %}
+                  <a class="btn btn-secondary btn-sm" href="/workouts/{{ w.id }}/edit">Изменить</a>
+                {% endif %}
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <section class="card">
+      <p>Тренировок пока нет.</p>
+    </section>
+  {% endif %}
+{% endblock %}
